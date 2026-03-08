@@ -1,0 +1,77 @@
+#Step-01 Importing and Load data (.csv file)
+read.csv("amr_dataset.csv")
+data <- read.csv("amr_dataset.csv")
+View(data)
+
+# Step-02 Data Cleaning 
+data$Result <- factor(data$Result)
+data$Bacteria <- factor(data$Bacteria) 
+# (Logic: Why? Statistics requires categorical Variables as factor without this,models behave incorrectly)
+
+# Step-03 Descriptive Epidemiology (Bacterial Distribution)
+table(data$Bacteria)
+# (Epidemiological Logic: Population-->Distribution-->Risk)
+
+# Step-04 Resistance Rate
+prop.table(table(data$Result))
+# Logic: This calculate the prevalence resistance 
+
+# Step-05 Advance Visualization
+library(ggplot2)
+
+# 1 Bar Chart (Most Common Bacteria)
+ggplot(data, aes(x=Bacteria)) +
+  geom_bar() # Used for categorical frequencies
+
+# 2 Histogram (age distribution)
+ggplot(data, aes(x=ge)) + 
+  geom_histogram(binwidth = 2) #Used for continuous variable distribution 
+
+# 3 Pie Chart (Resistance vs Sensitivity)
+pie(table(data$Result)) # Shows proportion of resistance 
+
+# 4 Trend Analysis
+ggplot(data, aes(x=Year, fill=Result)) + 
+  geom_bar(position="fill") # This reveals temporal AMR Trends
+
+# Step-06 Heat-map (Anti-biogram) (hospitals uses this)
+table_data <- table(data$Bacteria, data$Antibiotic)
+heatmap(table_data) #Interpretation: Rows=>Bacteria, Columns=>antibiotics, Color=>resistance intensity
+
+# Step-07 Logistic Regression (Real Research) Goal: Predict resistance 
+model <- glm(Result ~ Age + Ward + Bacteria + Antibiotic, 
+             data = data,
+             family = binomial) # logic: glm() = Generalized Linear Model, binomial = Logistic Regression, Interpretation: Probability of Resistance 
+summary(model)
+exp(coef(model))
+library(sjPlot)
+plot_model(model, type = "pred", terms = "age")
+
+# Step-08 Machine Learning Model 
+library(randomForest)
+model <- randomForest(Result ~ Age + Bacteria + Antibiotic + Ward,
+                      data = data) # randomForest is widely used in Epidemiology in Machine Learning 
+
+# Step-09 Publication Quality Figures
+ggsave("amr_trend.png")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

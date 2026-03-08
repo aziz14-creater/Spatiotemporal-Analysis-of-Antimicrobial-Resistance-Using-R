@@ -1,0 +1,6 @@
+Patient_ID,Age,Gender,Hospital,Ward,Sample_Type,Bacteria,Antibiotic,Result,Year,Month,Latitude,Longitude
+P001,45,Male,BKMC,ICU,Blood,E_coli,Ciprofloxacin,Resistant,2022,3,34.15,71.73
+P002,22,Female,BKMC,OPD,Urine,E_coli,Nitrofurantoin,Sensitive,2023,6,34.15,71.73
+P003,60,Male,Mardan_Medical,ICU,Sputum,Klebsiella_pneumoniae,Meropenem,Resistant,2024,1,34.20,72.04
+P004,35,Female,Charsadda_Hospital,Medical,Blood,Staphylococcus_aureus,Oxacillin,Resistant,2023,9,34.14,71.74
+P005,50,Male,BKMC,Surgery,Wound,Pseudomonas_aeruginosa,Imipenem,Sensitive,2024,2,34.15,71.73
