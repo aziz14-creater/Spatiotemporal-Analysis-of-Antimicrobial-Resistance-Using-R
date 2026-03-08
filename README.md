@@ -11,6 +11,13 @@ Temporal Analysis: Time-series evaluations identify shifting resistance trends a
 
 Beyond descriptive analysis, the project implements predictive modeling, utilizing logistic regression and machine learning algorithms to pinpoint key factors associated with resistance. This approach demonstrates the power of R in epidemiological research, offering a robust framework for surveillance. Ultimately, these data-driven insights support clinical decision-making and public health strategies aimed at mitigating the spread of AMR.
 
+# Methods
+
+The dataset was analyzed using R for descriptive epidemiological analysis. 
+Visualization techniques included bar charts, histograms, pie charts, and heatmaps 
+to explore bacterial distribution and antibiotic resistance patterns.
+Logistic regression was applied to evaluate factors associated with resistance.
+
 Source Code 
 #Step-01 Importing and Load data (.csv file)
 read.csv("amr_dataset.csv")
